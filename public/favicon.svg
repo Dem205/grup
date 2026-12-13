@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#351264" />
+  <!-- Signature dual geometric umlaut dots -->
+  <rect x="21" y="11" width="8.5" height="8.5" rx="2.2" fill="#FFFFFF" />
+  <rect x="34.5" y="11" width="8.5" height="8.5" rx="2.2" fill="#A8A3DC" />
+  <!-- Heavy geometric U / Grüp monogram -->
+  <path
+    fill="#FFFFFF"
+    d="M17 24.5H26.5V39.5C26.5 43.2 28.8 45.2 32 45.2C35.2 45.2 37.5 43.2 37.5 39.5V24.5H47V40.2C47 48.2 41.2 53 32 53C22.8 53 17 48.2 17 40.2V24.5Z"
+  />
+</svg>

@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Grüp — Shared Tailwind v4 Theme Tokens & Scoped Visual Primitives
+   ========================================================================== */
+
+@theme {
+  /* Core Surfaces */
+  --color-page: #ffffff;
+  --color-subtle: #f7f7fa;
+  --color-card: #f8f8fb;
+  --color-elevated: #ffffff;
+
+  /* Ink Colors */
+  --color-ink-primary: #111116;
+  --color-ink-secondary: #4e4e5c;
+  --color-ink-muted: #8b8b99;
+  --color-ink-subtle: #a7a7b5;
+
+  /* Brand Accent Palette */
+  --color-brand-plum: #351264;
+  --color-brand-plum-deep: #240a47;
+  --color-brand-plum-soft: #4e228b;
+  --color-brand-lavender: #a8a3dc;
+  --color-brand-lavender-vivid: #7c72d8;
+  --color-brand-lavender-tint: #f3effd;
+  --color-brand-lilac: #eeddfb;
+
+  /* Editorial Pop Tones & Section Surfaces */
+  --color-pop-magenta: #b30e4b;
+  --color-pop-gold: #f0a800;
+  --color-pop-cobalt: #1e6bf1;
+  --color-pop-plum: #351264;
+  --color-surface-mint: #b8e6e0;
+  --color-surface-mint-soft: #eaf8f6;
+  --color-surface-cream: #fff7e2;
+
+  /* Status Accents */
+  --color-accent-emerald: #38b892;
+  --color-accent-amber: #e69d00;
+  --color-accent-rose: #d92662;
+
+  /* Fonts */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-poster: 'Barlow Condensed', 'Impact', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Shadows */
+  --shadow-card:
+    0 1px 2px rgba(17, 17, 22, 0.04),
+    0 12px 30px -8px rgba(17, 17, 22, 0.09),
+    0 24px 48px -18px rgba(53, 18, 100, 0.08);
+  --shadow-card-hover:
+    0 4px 10px rgba(17, 17, 22, 0.06),
+    0 22px 44px -10px rgba(53, 18, 100, 0.16),
+    0 36px 64px -22px rgba(17, 17, 22, 0.14);
+  --shadow-soft: 0 8px 28px -10px rgba(17, 17, 22, 0.08);
+  --shadow-poster: 0 28px 60px -24px rgba(17, 17, 22, 0.34);
+
+  /* Easings */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-ink-primary);
+    background-color: var(--color-page);
+    overflow-x: clip;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-plum);
+    outline-offset: 3px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Shared Custom Primitives (3D Flip, Holographic Foil, Spine Wedge, Details,
+   Native View-Timeline Parallax) — Guarantees 100% Pixel-Identical UI
+   -------------------------------------------------------------------------- */
+
+.hero-bg {
+  background: radial-gradient(
+      920px 440px at 50% 42%,
+      rgba(168, 163, 220, 0.09) 0%,
+      rgba(255, 255, 255, 0) 70%
+    ),
+    #ffffff;
+}
+
+.workspace-stub-bg {
+  background: radial-gradient(
+      720px 420px at 50% 35%,
+      rgba(168, 163, 220, 0.14),
+      transparent 70%
+    ),
+    #ffffff;
+}
+
+/* Nav link animated underline */
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-brand-plum);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Hanging Lanyard Clip Grommet */
+.lanyard-clip {
+  background: linear-gradient(180deg, #d7d7e0 0%, #b5b5c2 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 5px rgba(17, 17, 22, 0.14);
+}
+
+.lanyard-clip::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: inset 0 1px 2px rgba(17, 17, 22, 0.25);
+}
+
+.lanyard-cord-line {
+  background: linear-gradient(180deg, #b8b8c5 0%, #ceced9 100%);
+}
+
+/* 3D Badge Flip & Holographic Shimmer Back */
+.badge-scene {
+  perspective: 1450px;
+  perspective-origin: 50% 48%;
+}
+
+.badge-card {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: rotateY(var(--flip-deg, 0deg)) rotateX(var(--tilt-x, 0deg))
+    rotateZ(var(--tilt-z, 0deg));
+  transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.lanyard-slot.is-tilting .badge-card {
+  transition: transform 0.16s ease-out;
+}
+
+.lanyard-slot.is-flipped .badge-card {
+  --flip-deg: 180deg;
+}
+
+.badge-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.45s var(--ease-out-expo);
+}
+
+.lanyard-slot:hover .badge-face,
+.lanyard-slot.is-flipped .badge-face {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.badge-face--front {
+  background: linear-gradient(180deg, #fafafa 0%, #f5f5f8 100%);
+}
+
+.badge-glare {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.48) 48%,
+    transparent 74%
+  );
+  transform: translateX(-120%);
+  transition:
+    transform 0.75s var(--ease-out-expo),
+    opacity 0.45s ease;
+}
+
+.lanyard-slot:hover .badge-glare,
+.lanyard-slot.is-flipped .badge-glare {
+  opacity: 1;
+  transform: translateX(120%);
+}
+
+.badge-face--back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(
+      circle at var(--mx, 28%) var(--my, 24%),
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(182, 232, 255, 0.36) 24%,
+      rgba(227, 198, 255, 0.28) 48%,
+      rgba(255, 244, 196, 0.22) 68%,
+      transparent 85%
+    ),
+    linear-gradient(
+      138deg,
+      #d7eeff 0%,
+      #e5f8ed 28%,
+      #fbf4dc 54%,
+      #f2ddf8 80%,
+      #dedbf9 100%
+    );
+}
+
+.badge-face--back::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: conic-gradient(
+    from 180deg at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 190, 235, 0.22),
+    rgba(165, 232, 255, 0.24),
+    rgba(195, 255, 218, 0.22),
+    rgba(255, 235, 175, 0.22),
+    rgba(205, 190, 255, 0.24),
+    rgba(255, 190, 235, 0.22)
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+}
+
+.badge-cta-label--tap {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .badge-cta-label--hover {
+    display: none;
+  }
+
+  .badge-cta-label--tap {
+    display: inline;
+  }
+}
+
+/* How It Works — Angled Charcoal Spine Shadow Wedge & Risograph Print Grain */
+.deck-card__spine-shadow {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 42% 100%);
+}
+
+.deck-card__surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.55) 0.7px, transparent 0.7px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+
+.deck-card__svg {
+  filter: drop-shadow(0 18px 26px rgba(17, 17, 22, 0.22));
+}
+
+/* Problem vs. Solution — Native CSS Scroll-Driven Parallax (Progressive Enhancement) */
+.compare-section {
+  view-timeline: --compare-timeline block;
+}
+
+.compare-orb--1 {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  --parallax-y: 110px;
+}
+
+.compare-orb--2 {
+  background: radial-gradient(
+    circle,
+    rgba(53, 18, 100, 0.08) 0%,
+    rgba(53, 18, 100, 0) 70%
+  );
+  --parallax-y: -90px;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes compare-layer-parallax {
+      from {
+        transform: translateY(var(--parallax-y, 80px));
+      }
+      to {
+        transform: translateY(calc(var(--parallax-y, 80px) * -0.5));
+      }
+    }
+
+    .compare-orb {
+      animation: compare-layer-parallax linear both;
+      animation-timeline: --compare-timeline;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+/* FAQ Semantic <details> Animated Plus/Close Icon & Native ::details-content */
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  background-color: var(--color-ink-primary);
+  border-radius: 2px;
+  transition:
+    transform 0.35s var(--ease-out-expo),
+    background-color 0.25s ease;
+}
+
+.faq-icon::before {
+  width: 12px;
+  height: 1.8px;
+}
+
+.faq-icon::after {
+  width: 1.8px;
+  height: 12px;
+}
+
+.faq-item[open] > .faq-summary .faq-icon {
+  background-color: var(--color-brand-plum);
+  transform: rotate(45deg);
+}
+
+.faq-item[open] > .faq-summary .faq-icon::before,
+.faq-item[open] > .faq-summary .faq-icon::after {
+  background-color: #ffffff;
+}
+
+.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-item:not([open])::details-content {
+  block-size: 0;
+  opacity: 0;
+}
+
+.faq-item[open]::details-content {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    transition:
+      block-size 0.36s var(--ease-out-expo),
+      opacity 0.28s ease,
+      content-visibility 0.36s allow-discrete;
+  }
+}
+
+/* Mobile / Tablet Overrides for Hanging Cards & Stacked Deck (< 860px) */
+@media (max-width: 860px) {
+  .lanyard-slot {
+    padding-top: 0 !important;
+  }
+
+  .hiw-scroll-track {
+    height: auto !important;
+  }
+
+  .deck-card {
+    position: relative !important;
+    inset: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+}
+
+/* Reduced Motion Safeguards */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
