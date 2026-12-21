@@ -102,7 +102,7 @@ export const HERO_STUDENTS = [
     name: 'Lawal Aisha',
     department: 'Information Technology',
     role: 'Coordinator · Group 01',
-    bio: 'Placed seamlessly via automatic remainder distribution—no student ever left behind.',
+    bio: 'Placed seamlessly via automatic remainder distribution, so no student is ever left behind.',
     skill: 'Intermediate (4/5)',
     repeats: '0 conflicts',
     matric: 'CYB/2023/029',
@@ -147,7 +147,7 @@ export const DECK_STEPS = [
     stepTag: 'STEP 02 / 04',
     titleLines: ['SET YOUR', 'RULES'],
     description:
-      'Choose random or balanced teams across department, skill, or any custom Excel column. Pick target size or group count—remainders like 43 ÷ 10 distribute cleanly.',
+      'Choose random or balanced teams across department, skill, or any custom Excel column. Pick target size or group count, and remainders like 43 ÷ 10 distribute cleanly.',
     bgClass: 'bg-pop-gold',
     isGold: true,
     artKey: 'rules',
@@ -171,174 +171,106 @@ export const DECK_STEPS = [
     stepTag: 'STEP 04 / 04',
     titleLines: ['EXPORT &', 'REPEAT-PROOF'],
     description:
-      'Download crisp Excel, CSV, or printable PDF sheets—or copy formatted groups for class chats. Save to course history so Grüp prevents repeat pairings next session.',
+      'Download crisp Excel, CSV, or printable PDF sheets, or copy formatted groups for class chats. Save to course history so Grüp prevents repeat pairings next session.',
     bgClass: 'bg-pop-plum',
     isGold: false,
     artKey: 'export',
   },
 ];
 
-export const COMPARE_ROWS = [
-  {
-    label: 'Fairness & bias',
-    grup: 'Zero-bias algorithmic allocation',
-    manual: 'Cliques, favoritism & endless arguments',
-  },
-  {
-    label: 'Odd class sizes (e.g. 43 ÷ 10)',
-    grup: 'Automatic remainder distribution (11, 11, 11, 10)',
-    manual: 'Awkward leftover students & lopsided groups',
-  },
-  {
-    label: 'Repeated pairings',
-    grup: 'Course history minimizes repeat partners',
-    manual: 'Same friends end up together every week',
-  },
-  {
-    label: 'Skill & department mix',
-    grup: 'Balanced across skills, dept & custom columns',
-    manual: 'Stacked strong teams vs. struggling groups',
-  },
-  {
-    label: 'Group role assignment',
-    grup: 'Auto Leader, Secretary, Presenter & custom roles',
-    manual: 'Minutes wasted debating who takes charge',
-  },
-  {
-    label: 'Post-split rearrangement',
-    grup: 'Drag-and-drop, swap, pin/lock & undo anytime',
-    manual: 'Error-prone copy-pasting across spreadsheets',
-  },
-  {
-    label: 'Large classes (500+)',
-    grup: 'Instant Excel/CSV upload & column preview',
-    manual: 'Hours lost sorting & deduplicating rosters',
-  },
-  {
-    label: 'Sharing & printouts',
-    grup: '1-click Excel, CSV, PDF & WhatsApp-ready copy',
-    manual: 'Blurry screenshots & missing matric numbers',
-  },
+export const PITCH_SPLITS = [
+  { display: '43→4', from: '43', to: '4', detail: '43 students → 11 · 11 · 11 · 10' },
+  { display: '86→8', from: '86', to: '8', detail: '86 students → 6×11 + 2×10' },
+  { display: '150→15', from: '150', to: '15', detail: '150 students → 15 balanced teams' },
+  { display: '500→25', from: '500', to: '25', detail: '500 students → 25 teams of 20' },
 ];
 
 export const TESTIMONIALS = [
   {
     id: 'adebayo',
-    spanClass: 'col-span-12 sm:col-span-6 lg:col-span-7',
     variant: 'plum',
-    showQuoteMark: true,
     quote:
-      'Dividing 186 students across weekly lab groups used to eat up my entire Sunday night. Now I upload our Excel attendance sheet, balance by specialization, and print a clean PDF roster before class even starts.',
+      '“Dividing 186 students across weekly lab groups used to eat up my entire Sunday night. Now I upload our Excel attendance sheet, balance by specialization, track past pairings, and print a clean PDF roster in minutes. Zero arguments, zero leftovers, and my TAs actually love running group sessions now.”',
     author: 'Dr. Adebayo Ogunleye',
     role: 'Senior Lecturer, Information Technology',
     avatar: '/images/avatar-adebayo.jpg',
   },
   {
-    id: 'chidinma',
-    spanClass: 'col-span-12 sm:col-span-6 lg:col-span-5',
-    variant: 'lavender',
-    stat: {
-      number: '43 → 4',
-      pills: ['11', '11', '11', '10'],
-      ariaLabel: 'Distributed as 11, 11, 11, and 10',
-    },
+    id: 'samuel',
+    variant: 'lilac',
     quote:
-      '“Automatic remainder distribution ended the ‘why am I in a 3-person leftover group?’ complaints overnight.”',
+      '“We uploaded a 480-student Excel sheet, mapped Name, Matric Number, and Faculty in ten seconds, and generated 40 cross-faculty teams with Leaders and Secretaries ready to go.”',
+    author: 'Dr. Samuel Boateng',
+    role: 'Capstone Coordinator, Engineering',
+    avatar: '/images/avatar-samuel.jpg',
+  },
+  {
+    id: 'chidinma',
+    variant: 'gold',
+    quote:
+      '“Automatic remainders (43 → 11, 11, 11, 10) ended the ‘why am I in a leftover group?’ complaints overnight.”',
     author: 'Chidinma Eze',
-    role: '400L Course Rep, Mechanical Eng.',
+    role: '400L Course Rep, Mech. Eng.',
     avatar: '/images/avatar-chidinma.jpg',
   },
   {
     id: 'hannah',
-    spanClass: 'col-span-12 sm:col-span-6 lg:col-span-4',
-    variant: 'snow',
+    variant: 'cobalt',
     quote:
       '“Saving each week’s lab session under the course stopped the same friend cliques from pairing up every Friday.”',
     author: 'Prof. Hannah Mensah',
-    role: 'Department of Biochemistry',
+    role: 'Biochemistry Department',
     avatar: '/images/avatar-hannah.jpg',
   },
   {
     id: 'ibrahim',
-    spanClass: 'col-span-12 sm:col-span-6 lg:col-span-4',
-    variant: 'cream',
+    variant: 'mint',
     quote:
-      '“One click copies clean group lists straight into our class WhatsApp group, while the lecturer gets the official PDF.”',
+      '“One click copies clean group lists straight into our class WhatsApp chat, while the lecturer gets the official PDF, and student records never leave my browser.”',
     author: 'Ibrahim Suleiman',
     role: '300L Class Rep, Architecture',
     avatar: '/images/avatar-ibrahim.jpg',
   },
   {
     id: 'ngozi',
-    spanClass: 'col-span-12 sm:col-span-6 lg:col-span-4',
-    variant: 'mint',
+    variant: 'magenta',
     quote:
-      '“Pinning two lab leads, dragging one transfer student across cards, and clicking a badge to swap the Presenter feels effortless.”',
+      '“Pinning lab leads, dragging one transfer student across cards, and swapping Presenters takes two clicks.”',
     author: 'Dr. Ngozi Okafor',
     role: 'Teaching Fellow, Data Analytics',
     avatar: '/images/avatar-ngozi.jpg',
-  },
-  {
-    id: 'tobi',
-    spanClass: 'col-span-12 sm:col-span-6 lg:col-span-5',
-    variant: 'snow',
-    stat: {
-      number: '0 logins',
-      pills: ['100% Local'],
-    },
-    quote:
-      '“Our faculty is strict about student records. Knowing matric numbers never leave my browser made adoption instant.”',
-    author: 'Tobi Adesina',
-    role: 'Graduate Teaching Assistant',
-    avatar: '/images/avatar-tobi.jpg',
-  },
-  {
-    id: 'samuel',
-    spanClass: 'col-span-12 lg:col-span-7',
-    variant: 'white',
-    quote:
-      '“We uploaded a 480-student general studies Excel sheet, mapped Name, Matric Number, and Faculty in ten seconds, and generated 40 perfectly cross-faculty capstone teams with Leaders and Secretaries assigned.”',
-    author: 'Dr. Samuel Boateng',
-    role: 'Capstone Coordinator, Faculty of Engineering',
-    avatar: '/images/avatar-samuel.jpg',
   },
 ];
 
 export const FAQ_ITEMS = [
   {
-    question:
-      'How does Grüp handle uneven class sizes like 43 students in groups of 10?',
+    question: 'How are uneven class sizes handled?',
     answer:
-      'By default, Grüp spreads remainders evenly across existing groups—so 43 students in groups of 10 automatically become three groups of 11 and one group of 10. You can also switch strategies in one click to create a smaller extra group (10, 10, 10, 10, 3) or spread evenly across more groups (9, 9, 9, 8, 8).',
+      'By default, Grüp spreads remainders evenly across existing groups, so 43 students in groups of 10 automatically become three groups of 11 and one group of 10. You can also switch strategies in one click to create a smaller extra group (10, 10, 10, 10, 3) or spread evenly across more groups (9, 9, 9, 8, 8).',
     defaultOpen: true,
   },
   {
-    question:
-      'Can I upload my existing Excel or CSV class attendance sheet?',
+    question: 'Can I upload Excel or CSV rosters?',
     answer:
       'Yes. Upload any .xlsx, .xls, or .csv file and Grüp opens an interactive column-mapping preview where you pick which columns hold Name, Matric Number, Department, Skill Level, or any custom attribute you want to balance by. You can also paste raw text (auto-cleaning numbers like “1. Name” and duplicates) or type manually.',
   },
   {
-    question:
-      'How does Balanced Grouping work with skills, departments, or custom columns?',
+    question: 'How does Balanced Grouping work?',
     answer:
       'In Balanced mode, Grüp spreads students across teams so every group gets an even mix of skill levels, departments, or any custom column from your Excel sheet. If you ever need students with the same track or level grouped together, you can toggle Homogeneous mode just as easily.',
   },
   {
-    question:
-      'Do I need an account, and where is my student roster stored?',
+    question: 'Do I need an account to use Grüp?',
     answer:
-      'No sign-up or login is required. Everything—your saved courses, reusable class rosters, and past session histories—stays 100% locally in your browser using client-side storage, keeping student names and matric numbers private on your device.',
+      'No sign-up or login is required. Everything, including your saved courses, reusable class rosters, and past session histories, stays 100% locally in your browser using client-side storage, keeping student names and matric numbers private on your device.',
   },
   {
-    question:
-      'How does Course History prevent the same students from pairing up repeatedly?',
+    question: 'How does repeat prevention work?',
     answer:
-      'When you save a generated session inside a Course (such as IFT301), Grüp records which students worked together. On future sessions, Repeat Prevention uses soft optimization across your past rounds to minimize repeated pairs as much as mathematically possible—and clearly flags any unavoidable repeats.',
+      'When you save a generated session inside a Course (such as IFT301), Grüp records which students worked together. On future sessions, Repeat Prevention uses soft optimization across your past rounds to minimize repeated pairs as much as mathematically possible, and clearly flags any unavoidable repeats.',
   },
   {
-    question:
-      'Can I rearrange students, lock groups, or change roles after generating?',
+    question: 'Can I edit groups and roles afterwards?',
     answer:
       'Absolutely. Drag and drop students between cards or use the click-to-swap menu, pin specific students or entire groups before hitting Regenerate, click any role pill (Leader, Secretary, Presenter, Coordinator, or custom roles) to edit it, rename groups, and use Undo/Redo freely before exporting to Excel, CSV, PDF, or plain text.',
   },

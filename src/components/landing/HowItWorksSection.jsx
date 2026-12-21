@@ -200,7 +200,7 @@ export default function HowItWorksSection() {
             </h2>
           </div>
           <p className="m-0 mt-[0.6rem] max-w-[460px] text-[1rem] text-ink-secondary">
-            Scroll through the four steps—every feature is designed for fast,
+            Scroll through the four steps. Every feature is designed for fast,
             repeatable university group work.
           </p>
         </div>

@@ -153,7 +153,7 @@ export default function LanyardCard({ student, index, slotRef }) {
       ref={setCombinedRef}
       tabIndex={0}
       role="button"
-      aria-label={`${student.name} — ${student.department}. Hover or press Enter to flip student card.`}
+      aria-label={`${student.name}, ${student.department}. Hover or press Enter to flip student card.`}
       aria-pressed={isFlipped}
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}

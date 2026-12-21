@@ -41,7 +41,7 @@ export default function Navbar() {
           <a
             href="#top"
             className="inline-flex items-center select-none"
-            aria-label="Grüp — Home"
+            aria-label="Grüp Home"
           >
             <BrandWordmark variant="nav" />
           </a>

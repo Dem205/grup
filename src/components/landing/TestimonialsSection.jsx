@@ -1,25 +1,286 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Flip } from 'gsap/Flip';
+import Shuffle from 'reicon-react/icons/Shuffle';
 import { TESTIMONIALS } from '../../data/landingData';
 
-const VARIANT_CLASSES = {
-  plum: 'bg-[linear-gradient(145deg,#351264_0%,#240a47_100%)] text-white border-transparent hover:shadow-[0_24px_48px_-20px_rgba(53,18,100,0.55)]',
-  lavender: 'bg-brand-lavender-tint border-[#7c72d8]/18 hover:shadow-soft hover:border-ink-primary/14',
-  snow: 'bg-card border-ink-primary/8 hover:shadow-soft hover:border-ink-primary/14',
-  cream: 'bg-surface-cream border-[#e69d00]/16 hover:shadow-soft hover:border-ink-primary/14',
-  mint: 'bg-surface-mint-soft border-[#38b892]/18 hover:shadow-soft hover:border-ink-primary/14',
-  white: 'bg-white border-ink-primary/8 hover:shadow-soft hover:border-ink-primary/14',
+gsap.registerPlugin(ScrollTrigger, Flip);
+
+const ROTATING_AUDIENCES = [
+  { label: 'lecturers.', colorClass: 'text-brand-plum' },
+  { label: 'students.', colorClass: 'text-pop-cobalt' },
+  { label: 'course reps.', colorClass: 'text-pop-magenta' },
+  { label: 'individuals.', colorClass: 'text-[#5b46c8]' },
+];
+
+// Clone the first item at the end so the upward conveyor loops seamlessly with zero rewind
+const TRACK_ITEMS = [...ROTATING_AUDIENCES, ROTATING_AUDIENCES[0]];
+
+// Fixed 3×3 inspo bento slot geometry — shuffling moves cards between these exact shapes
+const SLOT_SPANS = [
+  'md:col-span-2 lg:col-span-1 lg:row-span-2', // Slot 0: Tall left
+  'md:col-span-1 lg:col-span-2', // Slot 1: Wide top-right
+  'md:col-span-1 lg:col-span-1', // Slot 2: Middle center
+  'md:col-span-1 lg:col-span-1', // Slot 3: Middle right
+  'md:col-span-1 lg:col-span-2', // Slot 4: Wide bottom-left
+  'md:col-span-2 lg:col-span-1', // Slot 5: Bottom right
+];
+
+// Natural hand-of-cards fan angles & tiny deck stagger for the stacked scroll assembly
+const DECK_FAN_ANGLES = [-11, 8, -5, 6, -9, 11];
+const DECK_STACK_OFFSETS_Y = [-14, -8, -3, 2, 7, 12];
+
+const VARIANT_STYLES = {
+  plum: {
+    card: 'bg-brand-plum text-white',
+    role: 'text-white/70',
+    quote: 'text-white/92',
+  },
+  lilac: {
+    card: 'bg-brand-lilac text-[#240a47]',
+    role: 'text-[#240a47]/68',
+    quote: 'text-[#240a47]/88',
+  },
+  gold: {
+    card: 'bg-pop-gold text-[#1a1200]',
+    role: 'text-[#1a1200]/70',
+    quote: 'text-[#1a1200]/88',
+  },
+  cobalt: {
+    card: 'bg-pop-cobalt text-white',
+    role: 'text-white/76',
+    quote: 'text-white/94',
+  },
+  mint: {
+    card: 'bg-surface-mint text-[#0d2b27]',
+    role: 'text-[#0d2b27]/68',
+    quote: 'text-[#0d2b27]/88',
+  },
+  magenta: {
+    card: 'bg-pop-magenta text-white',
+    role: 'text-white/76',
+    quote: 'text-white/94',
+  },
 };
 
+function shuffleOrder(current) {
+  // Always move slot 0 to a fresh card so every Shuffle click feels dramatic & unmistakable
+  const next = [...current];
+  for (let i = next.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [next[i], next[j]] = [next[j], next[i]];
+  }
+  if (next[0].id === current[0].id && next.length > 1) {
+    const swapIdx = 1 + Math.floor(Math.random() * (next.length - 1));
+    [next[0], next[swapIdx]] = [next[swapIdx], next[0]];
+  }
+  return next;
+}
+
 export default function TestimonialsSection() {
+  const [rotatorIndex, setRotatorIndex] = useState(0);
+  const [isResetting, setIsResetting] = useState(false);
+  const [cards, setCards] = useState(TESTIMONIALS);
+  const [shuffleCount, setShuffleCount] = useState(0);
+  const [isShuffling, setIsShuffling] = useState(false);
+
+  const gridRef = useRef(null);
+  const flipStateRef = useRef(null);
+  const deckTlRef = useRef(null);
+  const deckAssembledRef = useRef(false);
+
+  // Seamless infinite vertical text rotator
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (reducedMotion) return;
+
+    const intervalId = setInterval(() => {
+      setIsResetting(false);
+      setRotatorIndex((prev) => prev + 1);
+    }, 2400);
+
+    return () => clearInterval(intervalId);
+  }, []);
+
+  useEffect(() => {
+    if (rotatorIndex !== ROTATING_AUDIENCES.length) return;
+    const resetTimer = setTimeout(() => {
+      setIsResetting(true);
+      setRotatorIndex(0);
+    }, 680);
+    return () => clearTimeout(resetTimer);
+  }, [rotatorIndex]);
+
+  const finishDeckAssembly = () => {
+    if (deckAssembledRef.current) return;
+    deckAssembledRef.current = true;
+
+    const tl = deckTlRef.current;
+    if (tl) {
+      if (tl.scrollTrigger) tl.scrollTrigger.kill();
+      tl.kill();
+      deckTlRef.current = null;
+    }
+
+    const grid = gridRef.current;
+    if (grid) {
+      const cardEls = grid.querySelectorAll('.bento-card');
+      gsap.set(cardEls, { clearProps: 'transform,zIndex,boxShadow' });
+    }
+  };
+
+  // GSAP ScrollTrigger — Stacked Deck → 3×3 Bento Assembly on Desktop Scroll
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || deckAssembledRef.current) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 1024px)', () => {
+      const cardEls = Array.from(grid.querySelectorAll('.bento-card'));
+      if (cardEls.length === 0) return;
+
+      // Compute exact offset from each card's resting Bento slot to the grid center
+      const computeOffset = (el, axis) => {
+        const gRect = grid.getBoundingClientRect();
+        const cRect = el.getBoundingClientRect();
+        // Account for any active transform by temporarily reading untransformed offset via offsetLeft/offsetTop
+        const gCenterX = grid.offsetWidth * 0.5;
+        const gCenterY = grid.offsetHeight * 0.5;
+        const cCenterX = el.offsetLeft + el.offsetWidth * 0.5;
+        const cCenterY = el.offsetTop + el.offsetHeight * 0.5;
+
+        if (!Number.isFinite(cCenterX) || !Number.isFinite(cCenterY)) {
+          return axis === 'x'
+            ? gRect.left + gRect.width * 0.5 - (cRect.left + cRect.width * 0.5)
+            : gRect.top + gRect.height * 0.5 - (cRect.top + cRect.height * 0.5);
+        }
+
+        return axis === 'x' ? gCenterX - cCenterX : gCenterY - cCenterY;
+      };
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: grid,
+          start: 'top 95%',
+          end: 'top 24%',
+          scrub: 0.45,
+          invalidateOnRefresh: true,
+          onLeave: () => finishDeckAssembly(),
+          onUpdate: (self) => {
+            if (self.progress >= 0.995) {
+              finishDeckAssembly();
+            }
+          },
+        },
+      });
+
+      cardEls.forEach((el, i) => {
+        gsap.set(el, { zIndex: i + 1 });
+        tl.fromTo(
+          el,
+          {
+            x: () => computeOffset(el, 'x'),
+            y: () => computeOffset(el, 'y') + DECK_STACK_OFFSETS_Y[i % DECK_STACK_OFFSETS_Y.length],
+            rotation: DECK_FAN_ANGLES[i % DECK_FAN_ANGLES.length],
+            scale: 0.88,
+            boxShadow: '0 24px 48px -20px rgba(17, 17, 22, 0.28)',
+          },
+          {
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 1,
+            boxShadow: '0 0px 0px 0px rgba(17, 17, 22, 0)',
+            ease: 'power2.out',
+            duration: 1,
+          },
+          i * 0.045
+        );
+      });
+
+      deckTlRef.current = tl;
+      ScrollTrigger.refresh();
+
+      return () => {
+        if (deckTlRef.current === tl) {
+          deckTlRef.current = null;
+        }
+        tl.kill();
+      };
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  // GSAP Flip Layout Morph — triggered seamlessly right after React reorders the cards
+  useLayoutEffect(() => {
+    const state = flipStateRef.current;
+    const grid = gridRef.current;
+    if (!state || !grid) return;
+
+    flipStateRef.current = null;
+    const cardEls = Array.from(grid.querySelectorAll('.bento-card'));
+
+    Flip.from(state, {
+      duration: 0.72,
+      ease: 'power3.inOut',
+      absolute: true,
+      nested: true,
+      stagger: { amount: 0.12, from: 'start' },
+      onEnter: (els) => gsap.fromTo(els, { opacity: 0.85 }, { opacity: 1, duration: 0.3 }),
+      onComplete: () => {
+        gsap.set(cardEls, {
+          clearProps: 'transform,zIndex,position,top,left,width,height',
+        });
+        setIsShuffling(false);
+      },
+    });
+  }, [cards]);
+
+  const handleShuffle = () => {
+    if (isShuffling || !gridRef.current) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    // Ensure the scroll-assembled deck releases cleanly before Flip snapshots rects
+    finishDeckAssembly();
+
+    const cardEls = gridRef.current.querySelectorAll('.bento-card');
+
+    if (prefersReducedMotion) {
+      setShuffleCount((c) => c + 1);
+      setCards((prev) => shuffleOrder(prev));
+      return;
+    }
+
+    setIsShuffling(true);
+    setShuffleCount((c) => c + 1);
+    flipStateRef.current = Flip.getState(cardEls, { props: 'zIndex' });
+    setCards((prev) => shuffleOrder(prev));
+  };
+
   return (
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="bg-page py-[clamp(5rem,9vw,8.5rem)]"
+      className="bg-page py-[clamp(3.75rem,6.5vw,5.5rem)]"
     >
       <div className="mx-auto w-full max-w-[1280px] px-[clamp(1.25rem,4vw,3.5rem)]">
-        <div className="mb-[clamp(2.5rem,5vw,3.75rem)] flex flex-col items-start justify-between gap-8 min-[581px]:flex-row min-[581px]:items-end">
+        {/* Compact Section Header with Vertical Rotator + Live Flip Shuffle Button */}
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 min-[640px]:flex-row min-[640px]:items-end">
           <div>
-            <p className="mb-[0.85rem] inline-flex items-center gap-[0.55rem] font-mono text-[0.68rem] font-medium tracking-[0.14em] uppercase text-ink-subtle">
+            <p className="mb-2 inline-flex items-center gap-2 font-mono text-[0.68rem] font-medium tracking-[0.14em] uppercase text-ink-subtle">
               <span
                 className="h-[6px] w-[6px] shrink-0 rounded-full bg-brand-lavender"
                 aria-hidden="true"
@@ -28,90 +289,96 @@ export default function TestimonialsSection() {
             </p>
             <h2
               id="reviews-heading"
-              className="m-0 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.04em] text-ink-primary"
+              aria-label="Loved by lecturers, students, course reps, and individuals."
+              className="m-0 flex flex-wrap items-baseline gap-x-[0.26em] font-display text-[clamp(1.85rem,3.2vw,2.65rem)] font-bold leading-[1.14] tracking-[-0.038em] text-ink-primary"
             >
-              Loved by lecturers &amp; course reps.
+              <span aria-hidden="true">Loved by</span>
+              <span
+                aria-hidden="true"
+                className="relative inline-grid h-[1.18em] overflow-hidden align-bottom"
+              >
+                <span
+                  className={`flex flex-col will-change-transform ${
+                    isResetting
+                      ? 'transition-none'
+                      : 'transition-transform duration-650 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                  }`}
+                  style={{
+                    transform: `translate3d(0, -${rotatorIndex * 20}%, 0)`,
+                  }}
+                >
+                  {TRACK_ITEMS.map((item, i) => (
+                    <span
+                      key={`${item.label}-${i}`}
+                      className={`inline-flex h-[1.18em] items-center whitespace-nowrap ${item.colorClass}`}
+                    >
+                      {item.label}
+                    </span>
+                  ))}
+                </span>
+              </span>
             </h2>
           </div>
-          <p className="m-0 mt-[0.6rem] max-w-[460px] text-[1rem] text-ink-secondary">
-            From 30-person seminars to 500-student faculty lectures, here is how
-            campus teams use Grüp every semester.
-          </p>
+
+          <button
+            type="button"
+            onClick={handleShuffle}
+            disabled={isShuffling}
+            className="group inline-flex items-center gap-2 rounded-full border border-ink-primary/14 bg-white px-4 py-2 font-display text-[0.84rem] font-semibold tracking-[-0.015em] text-ink-primary transition-all duration-250 hover:border-brand-plum hover:bg-brand-plum hover:text-white active:scale-95 disabled:opacity-75"
+          >
+            <span
+              className="inline-flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ transform: `rotate(${shuffleCount * 180}deg)` }}
+              aria-hidden="true"
+            >
+              <Shuffle size={15} weight="Outline" />
+            </span>
+            <span>Shuffle cards</span>
+          </button>
         </div>
 
-        {/* 12-Column Asymmetric Bento Grid (Compact Layout + 7 Photographic Avatars) */}
-        <div className="bento-grid grid grid-cols-12 gap-5">
-          {TESTIMONIALS.map((item) => {
-            const isPlum = item.variant === 'plum';
+        {/* Solid Borderless 6-Card 3×3 Bento Grid (Scroll Deck Assembly + GSAP Flip Morph) */}
+        <div
+          ref={gridRef}
+          className="bento-grid relative grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3 lg:gap-4"
+        >
+          {cards.map((item, slotIndex) => {
+            const style = VARIANT_STYLES[item.variant];
             return (
               <article
                 key={item.id}
-                className={`bento-card relative flex flex-col justify-between gap-6 rounded-[26px] border p-[clamp(1.5rem,2.8vw,2.15rem)] transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 ${item.spanClass} ${VARIANT_CLASSES[item.variant]}`}
+                data-flip-id={item.id}
+                className={`bento-card flex flex-col justify-start gap-4 overflow-hidden rounded-[20px] p-5 will-change-transform lg:p-6 ${SLOT_SPANS[slotIndex]} ${style.card}`}
               >
-                {item.stat && (
-                  <div className="flex flex-wrap items-baseline justify-between gap-4">
-                    <span className="font-display text-[clamp(2.1rem,3.2vw,2.85rem)] font-extrabold leading-none tracking-[-0.045em] text-brand-plum">
-                      {item.stat.number}
-                    </span>
-                    <div
-                      className="inline-flex items-center gap-[0.35rem]"
-                      aria-label={item.stat.ariaLabel}
-                    >
-                      {item.stat.pills.map((pill, idx) => (
-                        <span
-                          key={idx}
-                          className="rounded-full bg-brand-plum/10 px-[0.55rem] py-[0.22rem] font-mono text-[0.7rem] font-semibold text-brand-plum"
-                        >
-                          {pill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {item.showQuoteMark ? (
-                  <div>
-                    <div
-                      className="mb-[0.65rem] font-display text-[2.5rem] font-extrabold leading-[0.7] text-brand-lavender opacity-70"
-                      aria-hidden="true"
-                    >
-                      “
-                    </div>
-                    <blockquote className="m-0 font-display text-[clamp(1.18rem,1.75vw,1.45rem)] font-medium leading-[1.5] tracking-[-0.018em] text-white">
-                      {item.quote}
-                    </blockquote>
-                  </div>
-                ) : (
-                  <blockquote className="m-0 font-display text-[clamp(1.02rem,1.35vw,1.18rem)] font-medium leading-[1.5] tracking-[-0.018em] text-ink-primary">
-                    {item.quote}
-                  </blockquote>
-                )}
-
-                <div className="flex items-center gap-[0.85rem]">
+                {/* Author Header (Top — clean borderless avatar) */}
+                <div className="flex items-center gap-3">
                   <img
-                    className={`h-[44px] w-[44px] shrink-0 rounded-full object-cover object-[center_20%] border-2 bg-subtle shadow-[0_4px_12px_-4px_rgba(17,17,22,0.22)] ${
-                      isPlum ? 'border-white/35' : 'border-white/85'
-                    }`}
+                    className="h-[42px] w-[42px] shrink-0 rounded-full object-cover object-[center_20%]"
                     src={item.avatar}
                     alt={item.author}
-                    width="88"
-                    height="88"
+                    width="84"
+                    height="84"
                     loading="lazy"
                     decoding="async"
                   />
-                  <div>
-                    <span className="block font-display text-[0.92rem] font-bold leading-[1.25]">
+                  <div className="min-w-0">
+                    <span className="block font-display text-[0.92rem] font-bold leading-[1.2] tracking-[-0.015em]">
                       {item.author}
                     </span>
                     <span
-                      className={`mt-[2px] block text-[0.8rem] ${
-                        isPlum ? 'text-white/70' : 'text-ink-muted'
-                      }`}
+                      className={`mt-0.5 block font-mono text-[0.68rem] leading-[1.3] ${style.role}`}
                     >
                       {item.role}
                     </span>
                   </div>
                 </div>
+
+                {/* Quote Copy */}
+                <blockquote
+                  className={`m-0 font-body text-[0.93rem] leading-[1.6] ${style.quote}`}
+                >
+                  {item.quote}
+                </blockquote>
               </article>
             );
           })}
