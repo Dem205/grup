@@ -276,40 +276,11 @@ export const FAQ_ITEMS = [
   },
 ];
 
-export const FOOTER_COLUMNS = [
-  {
-    title: 'Product',
-    links: [
-      { label: 'Launch Grüp App', to: '/app' },
-      { label: 'Quick Group', to: '/app#quick' },
-      { label: 'How It Works', href: '#how-it-works' },
-      { label: 'Why Grüp', href: '#why-grup' },
-    ],
-  },
-  {
-    title: 'Capabilities',
-    links: [
-      { label: 'Balanced Grouping', to: '/app' },
-      { label: 'Remainder Distribution', to: '/app' },
-      { label: 'Group Role Assignment', to: '/app' },
-      { label: 'Repeat Prevention', to: '/app' },
-    ],
-  },
-  {
-    title: 'Exports & Scale',
-    links: [
-      { label: 'Excel & CSV Mapping', to: '/app' },
-      { label: 'Printable PDF Rosters', to: '/app' },
-      { label: 'Class Chat Copy', to: '/app' },
-      { label: '500+ Student Support', to: '/app' },
-    ],
-  },
-  {
-    title: 'Resources',
-    links: [
-      { label: 'Campus Reviews', href: '#reviews' },
-      { label: 'FAQ', href: '#faq' },
-      { label: 'Back to Top ↑', href: '#top' },
-    ],
-  },
+export const FOOTER_LINKS = [
+  { label: 'Launch App', to: '/app' },
+  { label: 'How it works', href: '#how-it-works' },
+  { label: 'Why Grüp', href: '#why-grup' },
+  { label: 'Reviews', href: '#reviews' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Back to top', href: '#top', isPill: true },
 ];

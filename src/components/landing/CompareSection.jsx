@@ -97,16 +97,16 @@ function SquircleCharm({ size = 'desktop' }) {
   const isMobile = size === 'mobile';
   return (
     <span
-      className={`grup-squircle group relative inline-flex cursor-default items-center justify-center bg-[#7b6fe0] align-middle shadow-[0_8px_20px_-8px_rgba(91,70,200,0.5),inset_0_1px_0_rgba(255,255,255,0.34)] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-brand-plum ${
+      className={`grup-squircle group relative inline-flex cursor-default items-center justify-center overflow-hidden align-middle ${
         isMobile
           ? 'mx-[0.06em] h-[0.76em] w-[0.92em] translate-y-[0.04em] rounded-[0.28em]'
           : 'mx-[0.1em] h-[0.76em] w-[0.94em] -translate-y-[0.03em] rounded-[0.26em]'
       }`}
       aria-hidden="true"
     >
-      <span className="inline-flex items-center gap-[0.12em]">
-        <span className="squircle-eye squircle-eye--left block h-[0.19em] w-[0.11em] rounded-full bg-white" />
-        <span className="squircle-eye squircle-eye--right block h-[0.19em] w-[0.11em] rounded-full bg-white" />
+      <span className="relative z-2 inline-flex items-center gap-[0.12em]">
+        <span className="squircle-eye squircle-eye--left block h-[0.19em] w-[0.11em] rounded-full bg-[#fbfaff]" />
+        <span className="squircle-eye squircle-eye--right block h-[0.19em] w-[0.11em] rounded-full bg-[#fbfaff]" />
       </span>
     </span>
   );

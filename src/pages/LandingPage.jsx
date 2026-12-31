@@ -42,11 +42,11 @@ export default function LandingPage() {
         clearProps: 'transform,opacity',
       });
 
-      // Monumental Footer wordmark subtle reveal rise
-      gsap.from('.footer-monument__svg', {
-        y: 44,
+      // Monumental Footer wordmark subtle reveal rise (moves SVG and living Ü mascot dots together)
+      gsap.from('.footer-wordmark-rig', {
+        y: 38,
         opacity: 0,
-        duration: 0.9,
+        duration: 0.85,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {

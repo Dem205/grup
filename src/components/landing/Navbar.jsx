@@ -1,18 +1,111 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import BrandWordmark from '../common/BrandWordmark';
 import { NAV_LINKS } from '../../data/landingData';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const headerRef = useRef(null);
   const toggleBtnRef = useRef(null);
+  const drawerOpenRef = useRef(false);
+  const showAnimRef = useRef(null);
+  const isHiddenRef = useRef(false);
+
+  useEffect(() => {
+    drawerOpenRef.current = drawerOpen;
+    if (drawerOpen && showAnimRef.current) {
+      isHiddenRef.current = false;
+      showAnimRef.current.play();
+    }
+  }, [drawerOpen]);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    // GSAP directionally aware header: play() shows (yPercent: 0), reverse() hides (yPercent: -100)
+    const showAnim = gsap
+      .from(header, {
+        yPercent: -100,
+        paused: true,
+        duration: 0.3,
+        ease: 'power2.out',
+      })
+      .progress(1);
+
+    showAnimRef.current = showAnim;
+    isHiddenRef.current = false;
+
+    let lastDirection = 0;
+    let anchorY = window.scrollY;
+    let prevY = window.scrollY;
+
+    const reveal = () => {
+      if (isHiddenRef.current) {
+        isHiddenRef.current = false;
+        showAnim.play();
+      }
+    };
+
+    const hide = () => {
+      if (!isHiddenRef.current) {
+        isHiddenRef.current = true;
+        showAnim.reverse();
+      }
+    };
+
+    const trigger = ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate: (self) => {
+        const y = self.scroll();
+
+        if (y < 96 || drawerOpenRef.current) {
+          anchorY = y;
+          prevY = y;
+          lastDirection = self.direction;
+          reveal();
+          return;
+        }
+
+        if (self.direction !== lastDirection) {
+          lastDirection = self.direction;
+          anchorY = prevY;
+        }
+
+        if (self.direction === 1 && y - anchorY > 14) {
+          hide();
+        } else if (self.direction === -1 && anchorY - y > 6) {
+          reveal();
+        }
+
+        prevY = y;
+      },
+    });
+
+    return () => {
+      trigger.kill();
+      showAnim.kill();
+      showAnimRef.current = null;
+      gsap.set(header, { clearProps: 'transform' });
+    };
   }, []);
 
   useEffect(() => {
@@ -27,11 +120,20 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [drawerOpen]);
 
+  const handleFocusCapture = () => {
+    if (isHiddenRef.current && showAnimRef.current) {
+      isHiddenRef.current = false;
+      showAnimRef.current.play();
+    }
+  };
+
   return (
     <>
       <header
+        ref={headerRef}
         id="site-nav"
-        className={`sticky top-0 z-100 flex h-[76px] items-center backdrop-blur-[14px] border-b transition-all duration-250 ${
+        onFocusCapture={handleFocusCapture}
+        className={`sticky top-0 z-100 flex h-[76px] items-center backdrop-blur-[14px] border-b transition-[background-color,border-color,box-shadow] duration-250 will-change-transform ${
           isScrolled
             ? 'bg-white/92 border-ink-primary/8 shadow-[0_6px_24px_-18px_rgba(17,17,22,0.14)]'
             : 'bg-white/72 border-transparent'

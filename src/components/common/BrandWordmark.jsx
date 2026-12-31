@@ -1,12 +1,16 @@
 export default function BrandWordmark({ variant = 'nav', className = '' }) {
   const isCompare = variant === 'compare';
-  const leftDot = isCompare ? '#131618' : '#351264';
-  const rightDot = isCompare ? '#351264' : '#8C83DF';
-  const textFill = isCompare ? '#131618' : '#111116';
+  const isFooter = variant === 'footer';
+  const leftDot = isFooter ? '#8c83df' : isCompare ? '#131618' : '#351264';
+  const rightDot = isFooter ? '#f0a800' : isCompare ? '#351264' : '#8C83DF';
+  const textFill = isFooter ? '#eeddfb' : isCompare ? '#131618' : '#111116';
 
   return (
     <svg
-      className={className || (isCompare ? 'h-[24px] w-auto' : 'h-[28px] w-auto')}
+      className={
+        className ||
+        (isCompare ? 'h-[24px] w-auto' : isFooter ? 'h-[26px] w-auto' : 'h-[28px] w-auto')
+      }
       viewBox="0 0 86 34"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
