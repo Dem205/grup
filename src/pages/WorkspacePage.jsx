@@ -12,8 +12,7 @@ export default function WorkspacePage() {
         </h1>
         <p className="m-0 mb-8 text-ink-secondary">
           Course dashboard, Excel/CSV column mapping, balanced grouping, role
-          assignment, repeat prevention, and exports will live right here once
-          you sign off on the React refactor.
+          assignment, repeat prevention, and exports will live right here soon as I have the time to push. Until then, please be patient. 😭🙏🏽
         </p>
         <Link
           to="/"
