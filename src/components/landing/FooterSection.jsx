@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MorphSVGPlugin } from 'gsap/MorphSVGPlugin';
 import { Draggable } from 'gsap/Draggable';
 import { InertiaPlugin } from 'gsap/InertiaPlugin';
+import ArrowUp from 'reicon-react/icons/ArrowUp';
 import Crown from 'reicon-react/icons/Crown';
 import Shuffle from 'reicon-react/icons/Shuffle';
 import Users from 'reicon-react/icons/Users';
@@ -366,14 +367,14 @@ export default function FooterSection() {
                   ) : link.isPill ? (
                     <a
                       href={link.href}
-                      className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 font-display text-[0.86rem] font-bold leading-none tracking-[-0.01em] text-brand-plum-deep shadow-[0_8px_20px_-8px_rgba(9,2,22,0.55)] transition-all duration-200 hover:-translate-y-px hover:bg-[#ffd166] hover:shadow-[0_12px_24px_-8px_rgba(9,2,22,0.65)]"
+                      className="inline-flex items-center gap-4 rounded-full bg-white py-2 pl-4 pr-2 font-display text-[1.05rem] font-bold leading-none tracking-[-0.02em] text-[#2b2b30] shadow-[0_8px_20px_-8px_rgba(9,2,22,0.55)] transition-colors duration-200 hover:bg-[#ffd166]"
                     >
                       <span>{link.label}</span>
                       <span
                         aria-hidden="true"
-                        className="inline-flex transition-transform duration-200 group-hover:-translate-y-[2px]"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white"
                       >
-                        ↑
+                        <ArrowUp size={16} weight="Outline" color="#ffffff" />
                       </span>
                     </a>
                   ) : (
@@ -393,13 +394,6 @@ export default function FooterSection() {
 
       {/* Monumental GRÜP Wordmark + Living Ü Mascots + Draggable Campus Sticker Sandbox */}
       <div className="footer-monument relative z-10 mx-auto mb-[clamp(0.75rem,1.5vw,1.1rem)] w-full max-w-[960px] px-[clamp(0.75rem,2.2vw,2rem)] pt-3 pb-2 min-[861px]:pt-1 min-[861px]:pb-1">
-        {/* Subtle interactive micro-hint */}
-        <p
-          aria-hidden="true"
-          className="m-0 mb-2 hidden text-right font-mono text-[0.62rem] tracking-[0.14em] uppercase text-[#c8b5e8]/45 min-[861px]:block"
-        >
-          Drag stickers · Click Ü dots
-        </p>
 
         {/* Wordmark rig: SVG + two living cursor-tracking Ü mascot dots move together */}
         <div className="footer-wordmark-rig relative w-full">
