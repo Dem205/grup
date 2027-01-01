@@ -97,6 +97,12 @@
   }
 }
 
+/* Workspace (/app): no focus rings; use subtle border/background/color transitions instead */
+.workspace-shell :focus,
+.workspace-shell :focus-visible {
+  outline: none;
+}
+
 /* --------------------------------------------------------------------------
    Shared Custom Primitives (3D Flip, Holographic Foil, Spine Wedge, Details,
    Native View-Timeline Parallax) — Guarantees 100% Pixel-Identical UI
