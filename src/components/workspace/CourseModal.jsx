@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import CloseCircle from 'reicon-react/icons/CloseCircle';
 import Check from 'reicon-react/icons/Check';
 import AnimatedModal from './AnimatedModal';
+import MagneticButton from '../common/MagneticButton';
 import { COURSE_ACCENTS } from '../../lib/storage';
 
 export default function CourseModal({
@@ -156,12 +157,13 @@ export default function CourseModal({
             >
               Cancel
             </button>
-            <button
+            <MagneticButton
               type="submit"
-              className="rounded-full bg-brand-plum px-5 py-2.5 font-display text-[0.86rem] font-semibold text-white transition-colors hover:bg-brand-plum-deep"
+              variant="plum"
+              className="px-5 py-2.5 text-[0.86rem]"
             >
               {submitLabel}
-            </button>
+            </MagneticButton>
           </div>
         </form>
     </AnimatedModal>

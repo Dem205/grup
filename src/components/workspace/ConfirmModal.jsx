@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import CloseCircle from 'reicon-react/icons/CloseCircle';
 import AnimatedModal from './AnimatedModal';
+import MagneticButton from '../common/MagneticButton';
 
 export default function ConfirmModal({
   open,
@@ -52,17 +53,13 @@ export default function ConfirmModal({
         >
           Cancel
         </button>
-        <button
-          type="button"
+        <MagneticButton
+          variant={destructive ? 'danger' : 'plum'}
           onClick={onConfirm}
-          className={`rounded-full px-5 py-2.5 font-display text-[0.86rem] font-semibold text-white transition-colors ${
-            destructive
-              ? 'bg-accent-rose hover:bg-[#b51c50]'
-              : 'bg-brand-plum hover:bg-brand-plum-deep'
-          }`}
+          className="px-5 py-2.5 text-[0.86rem]"
         >
           {display.confirmLabel}
-        </button>
+        </MagneticButton>
       </div>
     </AnimatedModal>
   );

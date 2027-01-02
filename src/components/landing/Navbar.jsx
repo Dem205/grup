@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import BrandWordmark from '../common/BrandWordmark';
+import MagneticButton from '../common/MagneticButton';
 import { NAV_LINKS } from '../../data/landingData';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -162,18 +163,22 @@ export default function Navbar() {
               ))}
             </ul>
 
-            <Link
-              to="/app"
-              className="group hidden min-[861px]:inline-flex items-center justify-center gap-2 rounded-full bg-ink-primary px-5 py-[0.68rem] font-display text-[0.9rem] font-semibold tracking-[-0.015em] text-white border border-transparent transition-all duration-250 hover:-translate-y-px hover:bg-brand-plum hover:shadow-[0_10px_22px_-10px_rgba(53,18,100,0.55)]"
-            >
-              <span>Launch App</span>
-              <span
-                className="inline-flex transition-transform duration-250 group-hover:translate-x-[3px]"
-                aria-hidden="true"
+            <div className="hidden min-[861px]:inline-flex">
+              <MagneticButton
+                as={Link}
+                to="/app"
+                variant="ink"
+                className="px-5 py-[0.68rem] text-[0.9rem] tracking-[-0.015em]"
               >
-                →
-              </span>
-            </Link>
+                <span>Launch App</span>
+                <span
+                  className="inline-flex transition-transform duration-200 group-hover:translate-x-[3px]"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              </MagneticButton>
+            </div>
 
             <button
               ref={toggleBtnRef}
@@ -220,19 +225,21 @@ export default function Navbar() {
             {item.label}
           </a>
         ))}
-        <Link
+        <MagneticButton
+          as={Link}
           to="/app"
+          variant="ink"
           onClick={() => setDrawerOpen(false)}
-          className="group mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink-primary px-5 py-[0.72rem] font-display text-[0.95rem] font-semibold text-white transition-all duration-250 hover:bg-brand-plum"
+          className="mt-2 w-full px-5 py-[0.72rem] text-[0.95rem]"
         >
           <span>Launch App</span>
           <span
-            className="inline-flex transition-transform duration-250 group-hover:translate-x-[3px]"
+            className="inline-flex transition-transform duration-200 group-hover:translate-x-[3px]"
             aria-hidden="true"
           >
             →
           </span>
-        </Link>
+        </MagneticButton>
       </div>
     </>
   );

@@ -3,6 +3,7 @@ import Bolt from 'reicon-react/icons/Bolt';
 import FolderOpen from 'reicon-react/icons/FolderOpen';
 import History from 'reicon-react/icons/History';
 import Users from 'reicon-react/icons/Users';
+import MagneticButton from '../common/MagneticButton';
 import { getAccentMeta } from '../../lib/storage';
 
 const TABS = [
@@ -104,14 +105,14 @@ export default function CourseWorkspaceStub({
         </p>
 
         {isQuickMode && (
-          <button
-            type="button"
+          <MagneticButton
+            variant="plum"
             onClick={onSaveQuickAsCourse}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-plum px-5 py-2.5 font-display text-[0.86rem] font-semibold text-white transition-colors hover:bg-brand-plum-deep"
+            className="mt-6 px-5 py-2.5 text-[0.86rem]"
           >
             <FolderOpen size={15} weight="Outline" aria-hidden="true" />
             <span>Save Quick Group as Course</span>
-          </button>
+          </MagneticButton>
         )}
       </section>
     </main>

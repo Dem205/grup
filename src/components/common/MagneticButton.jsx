@@ -1,18 +1,26 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
+const VARIANT_CLASSES = {
+  plum: 'bg-brand-plum text-white shadow-[0_4px_12px_-6px_rgba(53,18,100,0.28)] hover:border-black hover:text-black hover:shadow-none',
+  gold: 'bg-pop-gold text-brand-plum-deep shadow-[0_4px_12px_-6px_rgba(240,168,0,0.26)] hover:border-black hover:text-black hover:shadow-none',
+  danger: 'bg-accent-rose text-white shadow-[0_4px_12px_-6px_rgba(217,38,98,0.28)] hover:border-black hover:text-black hover:shadow-none',
+  ink: 'bg-ink-primary text-white shadow-[0_4px_12px_-6px_rgba(17,17,22,0.26)] hover:border-black hover:text-black hover:shadow-none',
+};
+
 /**
- * GSAP cursor-origin flair button (matching CodePen GreenSock/pen/MWRPXMr).
- * The button stays stationary while a circular `.button__flair` fill blooms
- * from the cursor entry point, follows the pointer, and exits toward the nearest edge.
+ * Shared GSAP cursor-origin flair button (matching CodePen GreenSock/pen/MWRPXMr).
+ * Stays stationary while a circular fill blooms from the pointer entry point,
+ * tracks the cursor inside the pill, and collapses toward the exit edge on leave.
  */
 export default function MagneticButton({
-  children,
-  flairClassName = 'bg-brand-plum-deep',
+  as: Component = 'button',
+  variant = 'plum',
+  flairClassName = 'bg-white',
   className = '',
   contentClassName = 'inline-flex items-center gap-2',
-  type = 'button',
-  onClick,
+  type,
+  children,
   ...rest
 }) {
   const buttonRef = useRef(null);
@@ -96,13 +104,14 @@ export default function MagneticButton({
     };
   }, []);
 
+  const elementProps = Component === 'button' ? { type: type || 'button', ...rest } : rest;
+  const variantClasses = VARIANT_CLASSES[variant] || VARIANT_CLASSES.plum;
+
   return (
-    <button
+    <Component
       ref={buttonRef}
-      type={type}
-      onClick={onClick}
-      className={`relative overflow-hidden ${className}`}
-      {...rest}
+      className={`group relative inline-flex items-center justify-center overflow-hidden rounded-full border border-transparent font-display font-semibold transition-[color,border-color,box-shadow] duration-150 ${variantClasses} ${className}`}
+      {...elementProps}
     >
       <span
         ref={flairRef}
@@ -118,6 +127,6 @@ export default function MagneticButton({
       >
         {children}
       </span>
-    </button>
+    </Component>
   );
 }

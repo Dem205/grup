@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import MagneticButton from '../common/MagneticButton';
 import { FAQ_ITEMS } from '../../data/landingData';
 
 export default function FaqSection() {
@@ -108,18 +109,20 @@ export default function FaqSection() {
               their first class split.
             </p>
             <div className="mt-6">
-              <Link
+              <MagneticButton
+                as={Link}
                 to="/app"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-plum px-5 py-[0.68rem] font-display text-[0.9rem] font-semibold tracking-[-0.015em] text-white border border-transparent transition-all duration-250 hover:-translate-y-px hover:bg-brand-plum-deep hover:shadow-[0_10px_24px_-10px_rgba(53,18,100,0.5)]"
+                variant="plum"
+                className="px-5 py-[0.68rem] text-[0.9rem] tracking-[-0.015em]"
               >
                 <span>Try Grüp Now</span>
                 <span
-                  className="inline-flex transition-transform duration-250 group-hover:translate-x-[3px]"
+                  className="inline-flex transition-transform duration-200 group-hover:translate-x-[3px]"
                   aria-hidden="true"
                 >
                   →
                 </span>
-              </Link>
+              </MagneticButton>
             </div>
           </div>
 

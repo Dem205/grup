@@ -11,7 +11,7 @@ import Search from 'reicon-react/icons/Search';
 import Trash from 'reicon-react/icons/Trash';
 import Users from 'reicon-react/icons/Users';
 import { EmptyCoursesScene } from './WorkspaceIllustrations';
-import MagneticButton from './MagneticButton';
+import MagneticButton from '../common/MagneticButton';
 import { formatRelativeTime, getAccentMeta } from '../../lib/storage';
 
 export default function DashboardView({
@@ -60,18 +60,18 @@ export default function DashboardView({
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <MagneticButton
+            variant="plum"
             onClick={onCreateCourse}
-            flairClassName="bg-white"
-            className="inline-flex items-center justify-center rounded-full border border-transparent bg-brand-plum px-6 py-3 font-display text-[0.92rem] font-semibold text-white shadow-[0_4px_12px_-6px_rgba(53,18,100,0.28)] transition-[color,border-color,box-shadow] duration-150 hover:border-black hover:text-black hover:shadow-none"
+            className="px-6 py-3 text-[0.92rem]"
           >
             <Add size={17} weight="Outline" aria-hidden="true" />
             <span>New Course</span>
           </MagneticButton>
 
           <MagneticButton
+            variant="gold"
             onClick={onOpenQuickGroup}
-            flairClassName="bg-white"
-            className="inline-flex items-center justify-center rounded-full border border-transparent bg-pop-gold px-6 py-3 font-display text-[0.92rem] font-semibold text-brand-plum-deep shadow-[0_4px_12px_-6px_rgba(240,168,0,0.26)] transition-[color,border-color,box-shadow] duration-150 hover:border-black hover:text-black hover:shadow-none"
+            className="px-6 py-3 text-[0.92rem]"
           >
             <Bolt size={16} weight="Filled" aria-hidden="true" />
             <span>Quick Group</span>
@@ -114,23 +114,23 @@ export default function DashboardView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
+          <MagneticButton
+            variant="gold"
             onClick={onOpenQuickGroup}
-            className="group inline-flex items-center gap-2 rounded-full bg-pop-gold px-4 py-2.5 font-display text-[0.88rem] font-semibold text-brand-plum-deep shadow-[0_8px_20px_-10px_rgba(240,168,0,0.45)] transition-colors duration-200 hover:bg-[#dfa000]"
+            className="px-4 py-2.5 text-[0.88rem]"
           >
             <Bolt size={14} weight="Filled" aria-hidden="true" />
             <span>Quick Group</span>
-          </button>
+          </MagneticButton>
 
-          <button
-            type="button"
+          <MagneticButton
+            variant="plum"
             onClick={onCreateCourse}
-            className="inline-flex items-center gap-2 rounded-full bg-brand-plum px-5 py-2.5 font-display text-[0.88rem] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(53,18,100,0.45)] transition-colors duration-200 hover:bg-brand-plum-deep"
+            className="px-5 py-2.5 text-[0.88rem]"
           >
             <Add size={16} weight="Outline" aria-hidden="true" />
             <span>New Course</span>
-          </button>
+          </MagneticButton>
         </div>
       </section>
 

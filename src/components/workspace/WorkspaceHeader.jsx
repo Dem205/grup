@@ -5,6 +5,7 @@ import Download from 'reicon-react/icons/Download';
 import Upload from 'reicon-react/icons/Upload';
 import FolderOpen from 'reicon-react/icons/FolderOpen';
 import BrandWordmark from '../common/BrandWordmark';
+import MagneticButton from '../common/MagneticButton';
 import { getAccentMeta } from '../../lib/storage';
 
 export default function WorkspaceHeader({
@@ -83,14 +84,15 @@ export default function WorkspaceHeader({
         <div className="flex shrink-0 items-center gap-2">
           {activeCourse ? (
             isQuickMode ? (
-              <button
-                type="button"
+              <MagneticButton
+                variant="plum"
                 onClick={onSaveQuickAsCourse}
-                className="inline-flex items-center gap-1.5 rounded-full bg-brand-plum px-3.5 py-2 font-display text-[0.82rem] font-semibold text-white transition-colors duration-200 hover:bg-brand-plum-deep"
+                className="px-3.5 py-2 text-[0.82rem]"
+                contentClassName="inline-flex items-center gap-1.5"
               >
                 <FolderOpen size={15} weight="Outline" aria-hidden="true" />
                 <span>Save as Course</span>
-              </button>
+              </MagneticButton>
             ) : (
               <span className="hidden items-center gap-1.5 rounded-full bg-subtle px-3 py-1.5 font-mono text-[0.68rem] font-medium text-ink-secondary sm:inline-flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-emerald" aria-hidden="true" />

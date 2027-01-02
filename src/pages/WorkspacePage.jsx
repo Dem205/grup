@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import CheckCircle from 'reicon-react/icons/CheckCircle';
 import HalftoneDefs from '../components/common/HalftoneDefs';
 import WorkspaceHeader from '../components/workspace/WorkspaceHeader';
 import DashboardView from '../components/workspace/DashboardView';
 import CourseWorkspaceStub from '../components/workspace/CourseWorkspaceStub';
 import CourseModal from '../components/workspace/CourseModal';
 import ConfirmModal from '../components/workspace/ConfirmModal';
+import SpringToast from '../components/workspace/SpringToast';
 import {
   createCourseObject,
   createQuickCourseObject,
@@ -39,7 +39,7 @@ export default function WorkspacePage() {
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   const showToast = (message, tone = 'success') => {
-    setToast({ message, tone });
+    setToast({ message, tone, id: Date.now() });
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToast(null), 3200);
   };
@@ -302,25 +302,7 @@ export default function WorkspacePage() {
         onConfirm={handleConfirmDelete}
       />
 
-      {/* Lightweight Toast Notification */}
-      {toast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2"
-        >
-          <div
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 font-display text-[0.84rem] font-semibold text-white shadow-[0_12px_28px_-8px_rgba(17,17,22,0.45)] ${
-              toast.tone === 'error' ? 'bg-accent-rose' : 'bg-ink-primary'
-            }`}
-          >
-            {toast.tone !== 'error' && (
-              <CheckCircle size={16} weight="Filled" color="#56dfc4" aria-hidden="true" />
-            )}
-            <span>{toast.message}</span>
-          </div>
-        </div>
-      )}
+      <SpringToast toast={toast} onDismiss={() => setToast(null)} />
     </div>
   );
 }
