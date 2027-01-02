@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import CloseCircle from 'reicon-react/icons/CloseCircle';
 import Check from 'reicon-react/icons/Check';
+import AnimatedModal from './AnimatedModal';
 import { COURSE_ACCENTS } from '../../lib/storage';
 
 export default function CourseModal({
@@ -28,20 +29,9 @@ export default function CourseModal({
       initialCourse?.accent && !initialCourse?.isQuick ? initialCourse.accent : 'plum'
     );
     setError('');
-    const timer = window.setTimeout(() => inputRef.current?.focus(), 40);
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 60);
     return () => window.clearTimeout(timer);
   }, [open, initialCourse]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
-
-  if (!open) return null;
 
   const isEdit = mode === 'edit';
   const heading = titleOverride || (isEdit ? 'Edit course details' : 'Create a new course');
@@ -59,16 +49,12 @@ export default function CourseModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/40 p-4 backdrop-blur-[4px]"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="course-modal-title"
+    <AnimatedModal
+      open={open}
+      onClose={onClose}
+      labelledBy="course-modal-title"
+      maxWidthClass="max-w-[460px]"
     >
-      <div className="w-full max-w-[460px] rounded-[24px] border border-ink-primary/8 bg-white p-6 shadow-poster sm:p-7">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <h2
@@ -124,7 +110,7 @@ export default function CourseModal({
               htmlFor="course-subtitle-input"
               className="mb-1.5 block font-display text-[0.84rem] font-semibold text-ink-primary"
             >
-              Subtitle or semester <span className="font-normal text-ink-muted">(optional)</span>
+              Course title <span className="font-normal text-ink-muted">(optional)</span>
             </label>
             <input
               id="course-subtitle-input"
@@ -178,7 +164,6 @@ export default function CourseModal({
             </button>
           </div>
         </form>
-      </div>
-    </div>
+    </AnimatedModal>
   );
 }

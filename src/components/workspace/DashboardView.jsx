@@ -10,6 +10,8 @@ import History from 'reicon-react/icons/History';
 import Search from 'reicon-react/icons/Search';
 import Trash from 'reicon-react/icons/Trash';
 import Users from 'reicon-react/icons/Users';
+import { EmptyCoursesScene } from './WorkspaceIllustrations';
+import MagneticButton from './MagneticButton';
 import { formatRelativeTime, getAccentMeta } from '../../lib/storage';
 
 export default function DashboardView({
@@ -43,6 +45,57 @@ export default function DashboardView({
     );
   }, [courses, query]);
 
+  if (courses.length === 0) {
+    return (
+      <main className="mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-[1280px] flex-col items-center justify-center px-[clamp(1rem,3vw,2.25rem)] py-12 text-center">
+        <EmptyCoursesScene />
+
+        <h1 className="m-0 mt-5 font-display text-[clamp(2rem,4vw,2.85rem)] font-bold leading-[1.06] tracking-[-0.04em] text-ink-primary">
+          No courses yet.
+        </h1>
+
+        <p className="m-0 mt-2.5 max-w-[520px] text-[0.86rem] leading-[1.55] text-ink-muted">
+          Create a course to save history, or run a quick one-off split.
+        </p>
+
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <MagneticButton
+            onClick={onCreateCourse}
+            flairClassName="bg-white"
+            className="inline-flex items-center justify-center rounded-full border border-transparent bg-brand-plum px-6 py-3 font-display text-[0.92rem] font-semibold text-white shadow-[0_4px_12px_-6px_rgba(53,18,100,0.28)] transition-[color,border-color,box-shadow] duration-150 hover:border-black hover:text-black hover:shadow-none"
+          >
+            <Add size={17} weight="Outline" aria-hidden="true" />
+            <span>New Course</span>
+          </MagneticButton>
+
+          <MagneticButton
+            onClick={onOpenQuickGroup}
+            flairClassName="bg-white"
+            className="inline-flex items-center justify-center rounded-full border border-transparent bg-pop-gold px-6 py-3 font-display text-[0.92rem] font-semibold text-brand-plum-deep shadow-[0_4px_12px_-6px_rgba(240,168,0,0.26)] transition-[color,border-color,box-shadow] duration-150 hover:border-black hover:text-black hover:shadow-none"
+          >
+            <Bolt size={16} weight="Filled" aria-hidden="true" />
+            <span>Quick Group</span>
+          </MagneticButton>
+        </div>
+
+        <p className="m-0 mt-6 inline-flex flex-wrap items-center justify-center gap-2 text-[0.8rem] text-ink-muted">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent-emerald" aria-hidden="true" />
+            <span>Stored locally</span>
+          </span>
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            onClick={onTriggerRestore}
+            className="font-display font-semibold text-brand-plum transition-colors hover:text-ink-primary"
+          >
+            Restore backup
+          </button>
+        </p>
+      </main>
+    );
+  }
+
   return (
     <main className="mx-auto w-full max-w-[1280px] px-[clamp(1rem,3vw,2.25rem)] pt-10 pb-20">
       {/* Studio Top Row */}
@@ -53,12 +106,10 @@ export default function DashboardView({
             <span>Grüp Studio</span>
           </p>
           <h1 className="m-0 font-display text-[clamp(1.85rem,3.4vw,2.65rem)] font-bold leading-[1.08] tracking-[-0.04em] text-ink-primary">
-            {courses.length === 0 ? 'Start your first split.' : 'Your courses.'}
+            Your courses.
           </h1>
-          <p className="m-0 mt-2 max-w-[540px] text-[0.95rem] text-ink-secondary">
-            {courses.length === 0
-              ? 'Save courses to reuse class lists and prevent repeat pairings, or jump straight into Quick Group for a one-off split.'
-              : 'Pick a course to manage rosters, generate balanced teams, and track past group history.'}
+          <p className="m-0 mt-2 max-w-[460px] text-[0.95rem] text-ink-secondary">
+            Pick a course to manage rosters, generate teams, and check history.
           </p>
         </div>
 
@@ -66,11 +117,9 @@ export default function DashboardView({
           <button
             type="button"
             onClick={onOpenQuickGroup}
-            className="group inline-flex items-center gap-2 rounded-full border border-ink-primary/10 bg-white px-4 py-2.5 font-display text-[0.88rem] font-semibold text-ink-primary shadow-[0_6px_18px_-10px_rgba(17,17,22,0.16)] transition-colors duration-200 hover:border-[#f0a800]/50 hover:bg-[#fff7e2]"
+            className="group inline-flex items-center gap-2 rounded-full bg-pop-gold px-4 py-2.5 font-display text-[0.88rem] font-semibold text-brand-plum-deep shadow-[0_8px_20px_-10px_rgba(240,168,0,0.45)] transition-colors duration-200 hover:bg-[#dfa000]"
           >
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#fff7e2] text-[#b47b00]">
-              <Bolt size={13} weight="Filled" aria-hidden="true" />
-            </span>
+            <Bolt size={14} weight="Filled" aria-hidden="true" />
             <span>Quick Group</span>
           </button>
 
@@ -85,85 +134,7 @@ export default function DashboardView({
         </div>
       </section>
 
-      {courses.length === 0 ? (
-        /* Crisp Empty State (zero unsolicited demo data) */
-        <section className="grid grid-cols-1 gap-5 md:grid-cols-[1.2fr_1fr]">
-          <button
-            type="button"
-            onClick={onCreateCourse}
-            className="group flex flex-col justify-between rounded-[26px] bg-brand-plum p-7 text-left text-white shadow-[0_20px_44px_-22px_rgba(53,18,100,0.55)] transition-colors duration-200 hover:bg-brand-plum-deep sm:p-9"
-          >
-            <div>
-              <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-[16px] bg-white/14 text-white">
-                <FolderOpen size={24} weight="Outline" aria-hidden="true" />
-              </span>
-              <h2 className="m-0 font-display text-[1.5rem] font-bold tracking-[-0.03em]">
-                Create a Course
-              </h2>
-              <p className="m-0 mt-2 max-w-[420px] text-[0.94rem] leading-[1.6] text-[#e7d9f7]">
-                Best for weekly labs, seminars, and project modules. Reuse your
-                attendance list across sessions and let Grüp prevent repeat
-                pairings automatically.
-              </p>
-            </div>
-            <div className="mt-8 inline-flex items-center gap-2 font-display text-[0.9rem] font-semibold text-[#ffd166]">
-              <span>Create first course</span>
-              <ArrowRight
-                size={16}
-                weight="Outline"
-                className="transition-transform duration-200 group-hover:translate-x-[3px]"
-                aria-hidden="true"
-              />
-            </div>
-          </button>
-
-          <div className="flex flex-col gap-5">
-            <button
-              type="button"
-              onClick={onOpenQuickGroup}
-              className="group flex flex-1 flex-col justify-between rounded-[26px] border border-ink-primary/8 bg-white p-7 text-left shadow-soft transition-colors duration-200 hover:border-[#f0a800]/55 hover:bg-[#fffaf0]"
-            >
-              <div>
-                <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-[15px] bg-[#fff7e2] text-[#c08300]">
-                  <Bolt size={22} weight="Filled" aria-hidden="true" />
-                </span>
-                <h2 className="m-0 font-display text-[1.28rem] font-bold tracking-[-0.025em] text-ink-primary">
-                  Quick Group
-                </h2>
-                <p className="m-0 mt-1.5 text-[0.9rem] leading-[1.58] text-ink-secondary">
-                  Need teams in seconds? Open a scratch session now and save it
-                  as a course later only if you want to keep history.
-                </p>
-              </div>
-              <div className="mt-6 inline-flex items-center gap-2 font-display text-[0.88rem] font-semibold text-ink-primary">
-                <span>Open Quick Group</span>
-                <ArrowRight
-                  size={15}
-                  weight="Outline"
-                  className="transition-transform duration-200 group-hover:translate-x-[3px]"
-                  aria-hidden="true"
-                />
-              </div>
-            </button>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-ink-primary/8 bg-white px-5 py-4 text-[0.84rem] text-ink-secondary">
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-accent-emerald" aria-hidden="true" />
-                <span>Stored locally in this browser</span>
-              </div>
-              <button
-                type="button"
-                onClick={onTriggerRestore}
-                className="font-display text-[0.82rem] font-semibold text-brand-plum transition-colors hover:text-ink-primary"
-              >
-                Restore backup
-              </button>
-            </div>
-          </div>
-        </section>
-      ) : (
-        <>
-          {/* Compact Metrics + Search Bar */}
+      {/* Compact Metrics + Search Bar */}
           <section className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-mono text-[0.74rem] font-medium text-ink-secondary border border-ink-primary/8">
@@ -344,8 +315,6 @@ export default function DashboardView({
               </button>
             </section>
           )}
-        </>
-      )}
     </main>
   );
 }

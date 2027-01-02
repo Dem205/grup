@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import CheckCircle from 'reicon-react/icons/CheckCircle';
+import HalftoneDefs from '../components/common/HalftoneDefs';
 import WorkspaceHeader from '../components/workspace/WorkspaceHeader';
 import DashboardView from '../components/workspace/DashboardView';
 import CourseWorkspaceStub from '../components/workspace/CourseWorkspaceStub';
@@ -200,6 +201,7 @@ export default function WorkspacePage() {
 
   return (
     <div className="workspace-shell min-h-svh bg-subtle text-ink-primary">
+      <HalftoneDefs />
       <WorkspaceHeader
         activeCourse={activeCourse}
         isQuickMode={isQuickMode}
